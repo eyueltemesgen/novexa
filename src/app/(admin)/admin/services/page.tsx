@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button'
 import { toast } from 'react-hot-toast'
 import { useRouter } from 'next/navigation'
 import { Edit, Trash2, Plus } from 'lucide-react'
+import { useEffect } from 'react'
 
 export default function AdminServicesPage() {
   const router = useRouter()
@@ -19,6 +20,11 @@ export default function AdminServicesPage() {
       return res.json()
     },
   })
+
+  // onSuccess removed – useEffect handles data
+  useEffect(() => {
+    // (optional) any code that used to be in onSuccess
+  }, [services])
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {

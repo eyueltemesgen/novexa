@@ -14,8 +14,6 @@ export default function EditServicePage() {
   const router = useRouter()
   const queryClient = useQueryClient()
 
-  console.log('🔍 Edit page ID from useParams:', id)
-
   const [form, setForm] = useState({
     name: '',
     platform: 'Instagram',
@@ -26,24 +24,16 @@ export default function EditServicePage() {
     isActive: true,
   })
 
-  const { data: service, isLoading, error } = useQuery({
+  const { data: service, isLoading } = useQuery({
     queryKey: ['admin-service', id],
     queryFn: async () => {
-      console.log('📡 Fetching service with ID:', id)
       const res = await fetch(`/api/admin/services/${id}`)
-      if (!res.ok) {
-        const err = await res.json()
-        throw new Error(err.error || 'Failed to fetch service')
-      }
+      if (!res.ok) throw new Error('Failed to fetch service')
       return res.json()
     },
-    enabled: !!id,
   })
 
-  useEffect(() => {
-    console.log('🔍 service data:', service, 'isLoading:', isLoading, 'error:', error)
-  }, [service, isLoading, error])
-
+  // onSuccess replaced with useEffect
   useEffect(() => {
     if (service) {
       setForm({

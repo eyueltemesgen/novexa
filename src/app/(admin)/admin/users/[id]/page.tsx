@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { ArrowLeft, Save } from 'lucide-react'
 import { format } from 'date-fns'
 import { toast } from 'react-hot-toast'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export default function AdminUserDetailPage() {
   const { id } = useParams()
@@ -22,10 +22,13 @@ export default function AdminUserDetailPage() {
       if (!res.ok) throw new Error('Failed to fetch user')
       return res.json()
     },
-    onSuccess: (data) => {
-      setRole(data.role)
-    },
   })
+
+  useEffect(() => {
+    if (user) {
+      setRole(user.role)
+    }
+  }, [user])
 
   const updateMutation = useMutation({
     mutationFn: async (data: { role: string }) => {

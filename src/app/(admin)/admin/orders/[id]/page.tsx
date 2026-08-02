@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { ArrowLeft } from 'lucide-react'
 import { format } from 'date-fns'
+import { useEffect } from 'react'
 
 export default function AdminOrderDetailPage() {
   const { id } = useParams()
@@ -19,6 +20,13 @@ export default function AdminOrderDetailPage() {
       return res.json()
     },
   })
+
+  // onSuccess removed – useEffect handles side effects
+  useEffect(() => {
+    if (order) {
+      // (optional) any code that used to be in onSuccess
+    }
+  }, [order])
 
   if (isLoading) return <div className="flex justify-center items-center h-64">Loading order...</div>
   if (!order) return <div className="text-center py-12">Order not found</div>

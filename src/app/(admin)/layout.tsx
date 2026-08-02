@@ -18,7 +18,7 @@ export default function AdminLayout({
     if (status === 'loading') return
     if (!session) {
       router.push('/login')
-    } else if (session.user.role !== 'ADMIN' && session.user.role !== 'SUPER_ADMIN') {
+    } else if (session.user?.role !== 'ADMIN' && session.user?.role !== 'SUPER_ADMIN') {
       router.push('/dashboard')
     }
   }, [session, status, router])
